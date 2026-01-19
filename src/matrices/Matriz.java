@@ -33,6 +33,18 @@ public class Matriz {
     public Dimension getDimension(){
         return new Dimension(datos.length, datos[0].length);
     }
+
+    public static Matriz trasponer(Matriz a) {
+    int filas = a.getDimension().height;
+    int columnas = a.getDimension().width;
+    Matriz resultado = new Matriz(columnas, filas, false); 
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < columnas; j++) {
+            resultado.datos[i][j] = a.datos[j][i];
+        }
+    }
+    return resultado;
+}
     
     public static Matriz sumarDosMatrices(Matriz a, Matriz b) throws DimensionesIncompatibles { 
         if(! a.getDimension().equals(b.getDimension())) throw new DimensionesIncompatibles("La suma de matrices requiere matrices de las mismas dimensiones");        
